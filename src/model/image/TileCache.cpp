@@ -14,7 +14,7 @@ ListNode::~ListNode(){
     this->_next = nullptr;
 }
 
-TileCache::TileCache(const int maxCacheSize){
+TileCache::TileCache(const int maxCacheSize=1){
     
     if(maxCacheSize < 1){
         throw std::runtime_error("Tile cache was initialized with 0 or less capacity");
@@ -42,6 +42,14 @@ TileCache::~TileCache(){
 
     delete this->_head;
     delete this->_tail;
+}
+
+void TileCache::initialize(const int maxCacheSize){
+    if(maxCacheSize < 1){
+        throw std::runtime_error("Tile cache was initialized with 0 or less capacity");
+    }
+
+    this->_maxCacheSize = maxCacheSize;
 }
 
 /*

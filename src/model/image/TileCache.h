@@ -18,12 +18,17 @@ struct ListNode {
 
 class TileCache {
     public:
-        TileCache(const int maxCacheSize);
+        TileCache(const int maxCacheSize=1);
         ~TileCache();
+        void initialize(const int maxCacheSize);
         std::shared_ptr<Tile>get(const std::string& key);
         void put(const std::string& key, const std::shared_ptr<Tile> tile);
         int getCurrentCacheSize() const;
         int getMaxCacheSize() const;
+        
+        //if we enable multiple images, each with a cache, we should make sure, these are not possible to copy
+        TileCache(const TileCache&) = delete;
+        TileCache& operator=(const TileCache&) = delete;
 
     private:
         int _maxCacheSize;

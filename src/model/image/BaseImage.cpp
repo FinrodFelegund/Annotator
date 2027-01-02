@@ -1,6 +1,6 @@
 #include "BaseImage.h"
 
-BaseImage::BaseImage() : _cache() {
+BaseImage::BaseImage(const int maxCacheSize=200) {
     this->_numberOfLevels = 0;
     this->_currentLevel = 0;
     this->_levelDimensions.push_back(std::pair<int, int>(0, 0));
@@ -14,11 +14,12 @@ BaseImage::BaseImage() : _cache() {
 
     this->_workerMutex.reset(new std::mutex());
     this->_cacheMutex.reset(new std::mutex());
+
+    this->_cache.initialize(maxCacheSize);
 }
 
 BaseImage::~BaseImage(){
-    std::scoped_lock<std::mutex> lock(*this->_workerMutex);
-    this->destruct();
+
 }
 
 bool BaseImage::initialize(const std::string& filePath){

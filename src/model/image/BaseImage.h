@@ -10,7 +10,7 @@
 
 class BaseImage {
     public:
-        BaseImage();
+        BaseImage(const int maxCacheSize=200);
         virtual ~BaseImage();
 
         bool initialize(const std::string& filePath);
@@ -51,7 +51,7 @@ class BaseImage {
         std::unique_ptr<std::mutex> _cacheMutex;
 
         int _cacheSize;
-        std::shared_ptr<void> _cache;
+        TileCache _cache;
 };
 
 #endif
