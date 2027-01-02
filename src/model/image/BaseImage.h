@@ -10,11 +10,8 @@
 
 class BaseImage {
     public:
-        BaseImage(const int maxCacheSize=200);
+        BaseImage(const std::string& filePath);
         virtual ~BaseImage();
-
-        bool initialize(const std::string& filePath);
-        virtual bool initializeType(const std::string& filePath) = 0;
 
         int getNumberOfLevels() const;
         void setCurrentLevel(const int level);
@@ -22,36 +19,34 @@ class BaseImage {
 
         virtual std::string getProperty(const std::string& property) = 0;
 
-        virtual const std::pair<int, int> getBaseLevelDimensions() const;
+        virtual const std::pair<std::int64_t, std::int64_t> getBaseLevelDimensions() const;
         virtual const double getLevelDownsample(const int level) const;
         virtual const int getBestLevelForDownsample(const double factor) const;
 
         const std::string getFileType() const;
 
-        virtual void destruct() = 0;
-
-        virtual void* readDataFromRegion(const int x,
-                                         const int y,
-                                         const int width,
-                                         const int height,
-                                         const int level) = 0;
+        virtual Tile readDataFromRegion(const std::int64_t x,
+                                        const std::int64_t y,
+                                        const std::int64_t width,
+                                        const std::int64_t height,
+                                        const std::int32_t level) = 0;
 
 
     private:
-        int _numberOfLevels;
         int _currentLevel;
-        std::vector<std::pair<int, int>> _levelDimensions;
+        std::vector<std::pair<std::int64_t, std::int64_t>> _levelDimensions;
 
         std::string _fileType;
         std::string _filePath;
 
-        bool _isValid;
-
-        std::unique_ptr<std::mutex> _workerMutex;
-        std::unique_ptr<std::mutex> _cacheMutex;
-
         int _cacheSize;
         TileCache _cache;
+        
+    protected:
+        std::unique_ptr<std::mutex> _cacheMutex;
+
+        const std::string getFilePath() const;
+        void addLevelDimension(std::pair<std::int64_t, std::int64_t> level);
 };
 
 #endif

@@ -1,19 +1,15 @@
-#include <iostream>
 #include <gtest/gtest.h>
 #include "model/image/TileCache.h"
-
-TileCache generateTestCache(int maxCachSize){
-    return TileCache(maxCachSize);
-}
 
 std::shared_ptr<Tile> createTile(int width, int height, int fillValue){
     int count = width * height;
     std::vector<std::uint32_t> pixel(count, fillValue);
-    return std::make_shared<Tile>(pixel, width, height);
+    return std::make_shared<Tile>(pixel, 0, 0, width, height, 0);
 }
 
 TEST(TileCacheTest, UnknownKey){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     cache.put("A", a);
@@ -23,7 +19,8 @@ TEST(TileCacheTest, UnknownKey){
 }
 
 TEST(TileCacheTest, Identity){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> t = createTile(32, 32, 5);
     cache.put("A", t);
 
@@ -31,7 +28,8 @@ TEST(TileCacheTest, Identity){
 }
 
 TEST(TileCacheTest, ExceedLimit){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     std::shared_ptr<Tile> c = createTile(32, 32, 5);
@@ -51,7 +49,8 @@ TEST(TileCacheTest, ExceedLimit){
 }
 
 TEST(TileCacheTest, PointerOwnership){
-    TileCache cache = generateTestCache(1);
+    TileCache cache = TileCache();
+    cache.setMaxSize(1);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 7);
     cache.put("A", a);
@@ -67,7 +66,8 @@ TEST(TileCacheTest, PointerOwnership){
 }
 
 TEST(TileCacheTest, RepopulateCache){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     cache.put("A", a);
@@ -87,7 +87,8 @@ TEST(TileCacheTest, RepopulateCache){
 }
 
 TEST(TileCacheTest, SameKeyDifferentTile){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     cache.put("A", a);
@@ -96,11 +97,13 @@ TEST(TileCacheTest, SameKeyDifferentTile){
 }
 
 TEST(TileCacheTest, ZeroCacheCapacity){
-    EXPECT_THROW(TileCache(0), std::runtime_error);
+    TileCache cache = TileCache();
+    EXPECT_THROW(cache.setMaxSize(0), std::runtime_error);
 }
 
 TEST(TileCacheTest, LRU){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     std::shared_ptr<Tile> c = createTile(32, 32, 5);
@@ -116,7 +119,8 @@ TEST(TileCacheTest, LRU){
 }
 
 TEST(TileCacheTest, DifferentTileFullCache){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     std::shared_ptr<Tile> b = createTile(32, 32, 5);
     std::shared_ptr<Tile> c = createTile(32, 32, 5);
@@ -131,7 +135,8 @@ TEST(TileCacheTest, DifferentTileFullCache){
 
 //redundants father
 TEST(TileCacheTest, SameTileTwice){
-    TileCache cache = generateTestCache(2);
+    TileCache cache = TileCache();
+    cache.setMaxSize(2);
     std::shared_ptr<Tile> a = createTile(32, 32, 5);
     cache.put("A", a);
     cache.put("A", a);

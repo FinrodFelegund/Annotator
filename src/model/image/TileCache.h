@@ -18,9 +18,9 @@ struct ListNode {
 
 class TileCache {
     public:
-        TileCache(const int maxCacheSize=1);
+        TileCache();
         ~TileCache();
-        void initialize(const int maxCacheSize);
+        void setMaxSize(const int maxCacheSize);
         std::shared_ptr<Tile>get(const std::string& key);
         void put(const std::string& key, const std::shared_ptr<Tile> tile);
         int getCurrentCacheSize() const;
@@ -36,6 +36,7 @@ class TileCache {
         ListNode* _head;
         ListNode* _tail;
         std::unordered_map<std::string, ListNode*> _map;
+        bool _isValid;
 };
 
 #endif

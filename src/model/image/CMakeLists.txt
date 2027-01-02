@@ -6,11 +6,13 @@ target_sources(image
         ${CMAKE_CURRENT_LIST_DIR}/OpenslideImage.cpp
         ${CMAKE_CURRENT_LIST_DIR}/TileCache.cpp
         ${CMAKE_CURRENT_LIST_DIR}/Tile.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/ImageFactory.cpp
     PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/BaseImage.h
         ${CMAKE_CURRENT_LIST_DIR}/OpenslideImage.h
         ${CMAKE_CURRENT_LIST_DIR}/TileCache.h
         ${CMAKE_CURRENT_LIST_DIR}/Tile.h
+        ${CMAKE_CURRENT_LIST_DIR}/ImageFactory.h
 )
 
 target_include_directories(image

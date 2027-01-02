@@ -14,13 +14,9 @@ ListNode::~ListNode(){
     this->_next = nullptr;
 }
 
-TileCache::TileCache(const int maxCacheSize=1){
-    
-    if(maxCacheSize < 1){
-        throw std::runtime_error("Tile cache was initialized with 0 or less capacity");
-    }
+TileCache::TileCache() : _maxCacheSize(0) {
+    this->_isValid = false;
 
-    this->_maxCacheSize = maxCacheSize;
     this->_cacheSize = 0;
     this->_head = new ListNode("", nullptr);
     this->_tail = new ListNode("", nullptr);
@@ -44,24 +40,20 @@ TileCache::~TileCache(){
     delete this->_tail;
 }
 
-void TileCache::initialize(const int maxCacheSize){
+void TileCache::setMaxSize(const int maxCacheSize){
     if(maxCacheSize < 1){
         throw std::runtime_error("Tile cache was initialized with 0 or less capacity");
     }
 
     this->_maxCacheSize = maxCacheSize;
+    this->_isValid = true;
 }
 
-/*
-Cases:
-    - only element in the list -> do nothing
-    - first element in the list -> do nothing
-    - last element in the list -> move it to the front
-    - any element between head and the last
-*/
 std::shared_ptr<Tile> TileCache::get(const std::string& key){
     std::shared_ptr<Tile> tile = nullptr;
-    if(this->_map.contains(key)){
+    
+    
+    if(this->_map.contains(key) && this->_isValid){
         ListNode* elem = this->_map[key];
         elem->_prev->_next = elem->_next;
         elem->_next->_prev = elem->_prev;
@@ -80,7 +72,7 @@ std::shared_ptr<Tile> TileCache::get(const std::string& key){
     Evict the last element, if cache is full and insert new element at the front.
 */
 void TileCache::put(const std::string& key, const std::shared_ptr<Tile> tile){
-    if(this->_map.contains(key)){
+    if(this->_map.contains(key) || !this->_isValid){
         return;
     }
 
@@ -104,10 +96,16 @@ void TileCache::put(const std::string& key, const std::shared_ptr<Tile> tile){
 }
 
 int TileCache::getCurrentCacheSize() const {
+    if(!this->_isValid){
+        return -1;
+    }
     return this->_cacheSize;
 }
 
 int TileCache::getMaxCacheSize() const {
+    if(!this->_isValid){
+        return -1;
+    }
     return this->_maxCacheSize;
 }
 

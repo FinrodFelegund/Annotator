@@ -71,3 +71,6 @@ Testing/
 # LLM guardrails
 CLAUDE.md
 .claude/settings.local.json
+
+# Slide data
+img/

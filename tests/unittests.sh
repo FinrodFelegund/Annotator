@@ -11,4 +11,4 @@ TEST_DIR_BUILD="${PROJECT_DIR}/build-unittests"
 
 cmake -S "${PROJECT_DIR}" -B "${TEST_DIR_BUILD}" -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -g"
 cmake --build "${TEST_DIR_BUILD}" --parallel
-ctest --test-dir "${TEST_DIR_BUILD}" --output-on-failure
+ctest --test-dir "${TEST_DIR_BUILD}" -V
