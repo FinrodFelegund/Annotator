@@ -32,7 +32,7 @@ TEST(ImageFactoryTest, HamamatsuSlide){
     EXPECT_NO_THROW(createFactory(path).create());
 }
 
-TEST(ImageFactoryTest, OverlapingRegions){
+TEST(ImageFactoryTest, OverlappingRegions){
     std::string path = getProjectPath() + "/img/CMU-1-Small-Region.svs";
     std::unique_ptr<BaseImage> img = createFactory(path).create();
     
@@ -46,7 +46,21 @@ TEST(ImageFactoryTest, OverlapingRegions){
 
     for(int i = 0; i < 64; i++){
         for(int j = 0; j < 64; j++){
-            EXPECT_EQ(a[i*256 + j], b[i*64 + j]);
+            EXPECT_EQ(a[i * 256 + j], b[i * 64 + j]);
+        }
+    }
+}
+
+TEST(ImageFactoryTest, OffsetOverlappingRegions){
+    std::string path = getProjectPath() + "/img/CMU-1-Small-Region.svs";
+    std::unique_ptr<BaseImage> img = createFactory(path).create();
+    
+    Tile a = img->readDataFromRegion(50, 50, 256, 256, 0);
+    Tile b = img->readDataFromRegion(0, 0, 64, 64, 0);
+
+    for(int i = 0; i < 14; i++){
+        for(int j = 0; j < 14; j++){
+            EXPECT_EQ(a[i*256+j], b[(50+i)*64+(j+50)]);
         }
     }
 }

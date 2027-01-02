@@ -5,6 +5,9 @@ BaseImage::BaseImage(const std::string& filePath) {
     this->_currentLevel = 0;
     this->_levelDimensions.clear();
 
+    this->_tileWidth = 512;
+    this->_tileHeight = 512;
+    
     this->_fileType = "";
 
     this->_cacheSize = 200;
@@ -65,6 +68,24 @@ const int BaseImage::getBestLevelForDownsample(const double factor) const {
     }
 
     return this->getNumberOfLevels() - 1;    
+}
+
+std::shared_ptr<Tile> BaseImage::getTile(const std::int64_t x, const std::int64_t y, const std::int32_t level){
+    std::string key = std::to_string(level) + std::to_string(x) + std::to_string(y);
+    
+    //peak into the cache
+    this->_cacheMutex->lock();
+    std::shared_ptr<Tile> tile = this->_cache.get(key);
+    this->_cacheMutex->unlock();
+    if(tile != nullptr){
+        return tile;
+    }
+
+    tile = std::make_shared<Tile>(this->readDataFromRegion(x, y, this->_tileWidth, this->_tileHeight, level));
+    this->_cacheMutex->lock();
+    this->_cache.put(key, tile);
+    this->_cacheMutex->unlock();
+    return tile;
 }
 
 const std::string BaseImage::getFileType() const {

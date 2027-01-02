@@ -31,6 +31,8 @@ class BaseImage {
                                         const std::int64_t height,
                                         const std::int32_t level) = 0;
 
+        std::shared_ptr<Tile> getTile(const std::int64_t x, const std::int64_t y, const std::int32_t level);
+
 
     private:
         int _currentLevel;
@@ -41,6 +43,9 @@ class BaseImage {
 
         int _cacheSize;
         TileCache _cache;
+
+        std::int64_t _tileWidth;
+        std::int64_t _tileHeight;
         
     protected:
         std::unique_ptr<std::mutex> _cacheMutex;
