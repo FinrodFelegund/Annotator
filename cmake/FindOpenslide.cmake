@@ -11,9 +11,12 @@ find_path(OPENSLIDE_INCLUDE_DIR
           NAMES openslide.h
           PATHS "${OPENSLIDE_ROOT}/include/openslide"
           NO_DEFAULT_PATH
+          REQUIRED
 )
 
-find_library(OPENSLIDELIB
-             Names openslide
+find_library(OPENSLIDE_LIB
+             NAMES openslide
              PATHS "${OPENSLIDE_ROOT}/lib"
+             NO_DEFAULT_PATH
+             REQUIRED
 )
